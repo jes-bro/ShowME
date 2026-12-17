@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShowME: Physically-Grounded Multimodal Feedback Generation</title>
+  <meta name="description" content="ShowME retargets retrieved expert motions onto learners' bodies in physics simulation to serve as visual feedback, and uses the differences to generate text feedback.">
+  <meta property="og:title" content="ShowME: Physically-Grounded Multimodal Feedback Generation">
+  <meta property="og:description" content="A physically-grounded multimodal feedback generation method that performs zero-shot cross-body retargeting between experts and learners.">
+  <meta property="og:image" content="static/media/video_poster.jpg">
+  <link rel="stylesheet" href="static/css/site.css">
+  <link rel="stylesheet" href="static/css/site_v3.css">
+  <link rel="stylesheet" href="static/css/site_v5.css">
+  <link rel="stylesheet" href="static/css/site_v10.css">
+</head>
+<body>
+
+<!-- ===================== top navigation ===================== -->
+<nav class="nav">
+  <a class="nav-brand" href="#top">ShowME</a>
+  <div class="nav-links">
+    <a href="#video">Video</a>
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#examples">Feedback</a>
+    <a href="#bodies">Unseen Bodies</a>
+    <a href="#ablations">Ablations</a>
+  </div>
+</nav>
+
+<!-- ===================== hero (slate, like the video's title cards) ===================== -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <h1>ShowME</h1>
+    <p class="hero-sub">Physically-Grounded Multimodal Feedback Generation</p>
+    <!-- authors and affiliations are left out on purpose for now -->
+    <div class="buttons">
+      <a class="btn btn-solid" href="#video">▶&nbsp; Video</a>
+      <a class="btn" href="#examples">Feedback Examples</a>
+      <!-- CODE / DATA: put the links in href and remove class "btn-soon" + the "soon" tag when they exist -->
+      <span class="btn btn-soon">Code <em>Soon</em></span>
+      <span class="btn btn-soon">SM4D Dataset <em>Soon</em></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== pipeline strip (the teaser's top row, animated) ===================== -->
+  <section class="lift">
+    <div class="panel pipeline">
+      <div class="panel-head">
+        <h2 class="panel-title">Any-to-Any Cross-Body HOI Retargeting</h2>
+        <div class="legend"><span class="sw sw-learner"></span>Learner <span class="sw sw-expert"></span>Expert</div>
+      </div>
+      <div class="flow">
+        <div class="step step-box">
+          <div class="step-media two">
+            <video class="loop" muted loop playsinline preload="metadata" src="static/media/teaser/learner_top.mp4"></video>
+            <span class="arrow-inline"></span>
+            <video class="loop" muted loop playsinline preload="metadata" src="static/media/teaser/body.mp4"></video>
+          </div>
+          <div class="step-labels two"><span>Learner Video</span><span class="c-learner">Body</span></div>
+        </div>
+        <span class="arrow-inline big"></span>
+        <div class="step step-box gold">
+          <div class="step-media">
+            <video class="loop wide" muted loop playsinline preload="metadata" src="static/media/teaser/expert_strip.mp4"></video>
+          </div>
+          <div class="step-labels"><span class="c-expert">Expert Motion</span></div>
+        </div>
+        <span class="arrow-inline big"></span>
+        <div class="step step-box tint">
+          <div class="step-top">HOI Retargeting</div>
+          <div class="step-media two">
+            <video class="loop" muted loop playsinline preload="metadata" src="static/media/teaser/sim_A.mp4"></video>
+            <video class="loop" muted loop playsinline preload="metadata" src="static/media/teaser/sim_B.mp4"></video>
+          </div>
+          <div class="step-labels"><span class="muted">Physically-Grounded Expert Motion on Learner Body</span></div>
+        </div>
+        <span class="arrow-inline big"></span>
+        <div class="step">
+          <div class="step-top dark">Joint Differences</div>
+          <div class="step-media">
+            <video class="loop" muted loop playsinline preload="metadata" src="static/media/teaser/skeleton.mp4"></video>
+          </div>
+        </div>
+        <span class="arrow-inline big"></span>
+        <div class="step">
+          <div class="muted small">Llama 3.1 8B</div>
+          <div class="textbox">Text Feedback<br>Generation</div>
+        </div>
+      </div>
+    </div>
+    <!-- narration: teaser -->
+    <p class="tagline">We present <strong>ShowME</strong>: a physically-grounded multimodal feedback generation method that performs zero-shot cross-body retargeting between experts and learners.</p>
+  </section>
+
+  <!-- ===================== video ===================== -->
+  <section id="video">
+    <h2 class="sec-title">Video</h2>
+    <div class="panel video-panel">
+      <video controls playsinline preload="none" poster="static/media/video_poster.jpg" src="static/media/showme_video.mp4"></video>
+    </div>
+  </section>
+
+  <!-- ===================== abstract (the paper's abstract, word for word) ===================== -->
+  <section id="abstract" class="narrow">
+    <h2 class="sec-title">Abstract</h2>
+    <div class="prose">
+      <p>
+        Humans have distinct bodies and skill-levels, performing the same activity in different ways. When an expert
+        coach demonstrates an optimal motion or describes how to perform a skill, a learner needs to adapt the movement
+        and feedback provided to their own body. This is especially relevant for motions that involve human-object
+        interaction (HOI), since a change in body proportions shifts contact with the object. Existing feedback
+        generation methods simply ignore this requirement and produce text or visual output that disregards the
+        learner's body, manipulated object, and physical feasibility. We introduce <strong>ShowME</strong>, a method for
+        personalized, physically-grounded feedback generation that retargets expert interactions to the learner's body
+        in simulation. ShowME then computes the differences between the simulated motion and the original, grounding
+        visual and text feedback in body geometry and physical interaction. Unlike prior HOI approaches, which train on
+        few bodies and scale poorly to new learners, we distill object-specific teachers into one policy trained with
+        real and synthetic body shapes, to generalize zero-shot to any learner. Specifically, ShowME improves mean
+        retargeting success rate by 20.7 points on unseen bodies from the HODome and BEHAVE datasets. We also release
+        <strong>SM4D</strong>, a dataset of real-world 4D HOI reconstructions extracted from Ego-Exo4D, with 83 subjects
+        and 210 motions across sports and healthcare. We evaluate feedback quality with 15 human experts, and ShowME
+        achieves the lowest average rank for both visual feedback (1.26) and text (1.73), paving the way for meaningful
+        motor skill learning with automated coaching.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== method (narration: method1-4) ===================== -->
+  <section id="method">
+    <h2 class="sec-title">Method</h2>
+    <div class="panel figure-panel">
+      <!-- the moving figures are added by static/js/site.js from window.METHOD_GIFS -->
+      <div class="method-fig" id="method-fig">
+        <img class="bg" src="static/media/method/background_slide15.png" alt="ShowME method: teacher training, student distillation, and feedback generation">
+        <!-- build-up like the slides: (a) is shown first, then the white covers over (b) and (c) fade away in turn
+             (static/css/site_v5.css + static/js/method_build.js) -->
+        <div class="cover cover-b"></div>
+        <div class="cover cover-c"></div>
+        <!-- v10: small panel-grey patches over the two connector lines that would otherwise poke out of a
+             panel before the next one is shown (static/css/site_v10.css) -->
+        <div class="cover patch patch-a"></div>
+        <div class="cover patch patch-b"></div>
+      </div>
+    </div>
+    <p class="more replay"><button id="method-replay" type="button">↻ Replay</button></p>
+    <div class="cards3 abc">
+      <div class="mini">
+        <div class="mini-tag">A</div>
+        <h3>Teacher Training</h3>
+        <p>ShowME learns teacher policies that are trained to retarget human-object interactions involving a particular category of object.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-tag">B</div>
+        <h3>Student Distillation</h3>
+        <p>The teacher policies are distilled into a single student that can retarget any of the source subjects' motions onto multiple target bodies.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-tag">C</div>
+        <h3>Feedback Generation</h3>
+        <p>To generate feedback, a video clip of a learner is reconstructed using a modified version of CARI4D. Then, ShowME performs expert retrieval, selecting the closest matching expert in its expert motion dataset based on several criteria, including motion similarity, object similarity, and body similarity.</p>
+        <p>Next, the retrieved expert's motion is retargeted onto the learner's body using the student policy. After, we compute differences between the joint angles and rigid bodies of the reconstructed learner motion and the retargeted expert motion. These differences are used to prompt a Llama 3.1 8B Instruct model to generate text feedback that is physically-grounded in the differences between the learner's motion and the expert motion retargeted onto the learner's body.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== feedback examples (narration: qual1-3) ===================== -->
+  <section id="examples">
+    <h2 class="sec-title">Feedback Examples</h2>
+    <p class="sec-lead">
+      Our results illustrate that we can successfully generate physically-grounded and multimodal feedback for a variety
+      of human-object interaction skills, including CPR, basketball, and soccer.
+    </p>
+    <div class="grid five" data-source="HIGHLIGHTS"><!-- filled by static/js/site.js from static/js/v3_data.js --></div>
+  </section>
+
+  <!-- ===================== unseen bodies (narration: qual4, qual5) ===================== -->
+  <section id="bodies">
+    <h2 class="sec-title">Unseen Bodies</h2>
+    <div class="stack">
+      <div>
+        <p class="sec-lead">Additionally, we show that we can retarget human-object interactions from multiple source subjects to many unseen target bodies and do so with a higher success rate than our baseline.</p>
+        <div class="panel video-panel">
+          <video class="loop" muted loop playsinline preload="metadata" src="static/media/deck/bodies_grid.mp4"></video>
+        </div>
+      </div>
+      <div>
+        <div class="panel video-panel">
+          <video class="loop" muted loop playsinline preload="metadata" src="static/media/deck/bodies_vs_intermimic.mp4"></video>
+        </div>
+      </div>
+      <div class="panel video-panel">
+        <video class="loop" muted loop playsinline preload="metadata" src="static/media/deck/bodies_hodome05.mp4"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ablations (narration: abl1, abl2) ===================== -->
+  <section id="ablations">
+    <h2 class="sec-title">Ablations</h2>
+    <p class="sec-lead">
+      Additionally, we show that aspects of our method, including augmenting our training dataset with synthetic human
+      bodies and using contact-weighted kinematic retargeting on our reference motions contribute to our improved
+      performance.
+    </p>
+    <div class="pair">
+      <div>
+        <div class="panel video-panel">
+          <video class="loop" muted loop playsinline preload="metadata" src="static/media/deck/ablation_synthetic.mp4"></video>
+        </div>
+      </div>
+      <div>
+        <div class="panel video-panel">
+          <video class="loop" muted loop playsinline preload="metadata" src="static/media/deck/ablation_retarget.mp4"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-title">ShowME</div>
+  <p>Learner Videos Are from Ego-Exo4D</p>
+</footer>
+
+<script src="static/js/v3_data.js"></script>
+<script src="static/js/examples_main.js"></script>
+<script src="static/js/v9_highlights.js"></script><!-- the six main-page examples -->
+<script src="static/js/v3_method.js"></script><!-- replaces METHOD_GIFS with the positions that match the background -->
+<script src="static/js/site.js"></script>
+<script src="static/js/method_build.js"></script>
+</body>
+</html>

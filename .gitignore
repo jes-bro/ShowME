@@ -1,0 +1,22 @@
+# working copies used by tools/ (the unpacked slide deck is 420 MB): never part of the site
+tools/src/
+# first method-figure background (positions from the wrong slide), kept on disk but unused
+static/media/method/background.png
+
+# ---- kept on disk, not published ----
+# build scripts
+tools/
+# the all-results page (hidden for now) and the media only it uses
+results.html
+static/media/examples/*
+!static/media/examples/Date09_Sub00_bball_rev429x0817m.mp4
+!static/media/examples/sub567_mkd135s167t002b_0132.mp4
+static/media/deck/bodies_chair.mp4
+static/media/deck/bodies_coatrack.mp4
+# clips of sections and examples that were taken off the main page
+static/media/deck/baselines.mp4
+static/media/highlights/basketball_reverse_layup.mp4
+static/media/highlights/soccer_dribbling_b.mp4
+static/js/v7_highlights.js
+# text of all 21 examples (the main page uses examples_main.js with just its two)
+static/js/examples_data.js

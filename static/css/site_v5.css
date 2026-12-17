@@ -1,0 +1,23 @@
+/* v5: the method figure builds up like the slides: (a), then (b) fades in, then (c) fades in.
+   The figure itself is complete underneath; two white covers hide (b) and (c) and fade away in turn.
+   Cover edges are fractions of the 1920 x 1080 figure: panels (a)/(b) end at y = 503, the (b) -> (c)
+   connector and panel (c) start below that; panel (b) starts at x = 975. */
+
+.method-fig { overflow: hidden; }
+.method-fig .cover { position: absolute; background: #fff; z-index: 2; opacity: 1; transition: opacity 1s ease; }
+.method-fig .cover-b { left: 49.3%; right: 0; top: 0; height: 46.8%; }
+.method-fig .cover-c { left: 0; right: 0; top: 46.8%; bottom: 0; }
+
+/* stage classes are set by static/js/method_build.js */
+.method-fig.show-b .cover-b { opacity: 0; }
+.method-fig.show-c .cover-c { opacity: 0; }
+/* "reset" drops the covers back at once (no fade) before a replay */
+.method-fig.reset .cover { transition: none; }
+
+.replay { margin-top: 14px; }
+.replay button { font: inherit; font-size: 14px; font-weight: 700; padding: 7px 18px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--slate); background: #fff; color: var(--slate); transition: background 0.15s, color 0.15s; }
+.replay button:hover { background: var(--slate); color: #fff; }
+
+/* people who ask for less motion get the finished figure straight away */
+@media (prefers-reduced-motion: reduce) { .method-fig .cover { display: none; } }

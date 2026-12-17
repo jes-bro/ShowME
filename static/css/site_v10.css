@@ -1,0 +1,19 @@
+/* v10: no cut-off connector lines during the method figure's build-up.
+   Two lines leave a panel towards the next one, so their first part lies inside a panel that is already
+   showing: the Teacher -> Freeze arrow starts inside (a), and the Student -> (c) connector starts inside (b).
+   A small patch in the panel's own grey hides each start until the next stage fades in.
+   Positions are fractions of the 1920 x 1080 figure (measured on background_slide15.png). */
+
+.method-fig .patch { background: #F1F2F5; z-index: 3; }
+
+/* the white cover of (b) starts exactly at panel (a)'s right edge (x = 945), so no speck of the arrow shows between */
+.method-fig .cover-b { left: 49.22%; }
+
+/* inside (a): arrow at y = 268..271, from x = 890 to the panel edge; shown together with (b) */
+.method-fig .patch-a { left: 46.15%; width: 3.05%; top: 24.1%; height: 1.9%; }   /* ends at the panel's edge, x = 945 */
+.method-fig.show-b .patch-a { opacity: 0; }
+
+/* inside (b): vertical line at x = 1463..1469, from under "(DAgger)" to the panel's bottom; shown together with (c) */
+/* z-index 1 keeps it under the white cover of (b), so it is not seen while (b) itself is still hidden */
+.method-fig .patch-b { left: 75.9%; width: 1.0%; top: 38.8%; height: 8.1%; z-index: 1; }
+.method-fig.show-c .patch-b { opacity: 0; }

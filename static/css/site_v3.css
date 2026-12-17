@@ -1,0 +1,47 @@
+/* v3 additions, loaded after site.css (which is the v2 file, unchanged). */
+
+/* hero without the author lines: a little less air above the buttons */
+.hero-sub { margin-bottom: 8px; }
+
+/* overview text (narration) */
+.prose { background: #fff; border-radius: var(--radius); padding: 28px 34px; border: 1.5px solid #D5DDE5; font-size: 17px; }
+.prose p { margin: 0 0 14px; text-align: justify; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* method figure: still background, moving figures layered on top at their slide positions */
+.method-fig { position: relative; line-height: 0; }
+.method-fig > img.bg { width: 100%; height: auto; }
+.method-fig > img:not(.bg) { position: absolute; }
+
+/* method text: A and B side by side, the longer C across the full width below */
+.cards3.abc { grid-template-columns: 1fr 1fr; }
+.cards3.abc .mini:last-child { grid-column: 1 / -1; }
+.mini p + p { margin-top: 10px; }
+@media (max-width: 900px) { .cards3.abc { grid-template-columns: 1fr; } }
+
+/* 5 highlighted examples in 2 columns: the last one sits centred on its own row */
+.grid.five > .card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 11px); justify-self: center; }
+
+/* a centred pill link under a section */
+.more { text-align: center; margin-top: 26px; }
+.more a { display: inline-block; padding: 10px 24px; border-radius: 999px; border: 2px solid var(--slate); color: var(--slate);
+  font-weight: 700; text-decoration: none; background: #fff; transition: background 0.15s, color 0.15s; }
+.more a:hover { background: var(--slate); color: #fff; }
+
+/* stacked clips inside one section, and two clips side by side */
+.stack > * + * { margin-top: 22px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.pair .sec-lead { margin-bottom: 14px; font-size: 16px; min-height: 3.2em; }
+.sub-title { margin: 44px 0 14px; text-align: center; font-size: 24px; color: var(--slate); }
+
+/* results page: short hero */
+.hero.small { padding: 46px 24px 52px; }
+.hero.small h1 { font-size: clamp(38px, 6vw, 60px); }
+.hero.small + main { padding-top: 56px; }
+
+@media (max-width: 900px) {
+  .pair { grid-template-columns: 1fr; }
+  .grid.five > .card:last-child:nth-child(odd) { width: 100%; }
+  .prose { padding: 22px 20px; }
+  .prose p { text-align: left; }
+}
