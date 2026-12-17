@@ -1,0 +1,10 @@
+/* v15: the dark blue of the hero continues down behind the whole pipeline panel and the line of text under it,
+   so the change to the light page colour happens below them (before: halfway down the panel). */
+
+body { overflow-x: hidden; }                 /* the full-width band below must not add a sideways scrollbar */
+.lift { position: relative; padding-bottom: 56px; }
+/* a full-window-width slate band behind this section (the section itself is only as wide as the page column) */
+.lift::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw;
+  background: var(--slate); z-index: -1; }
+.lift .tagline { color: #fff; }
+.lift .panel { box-shadow: 0 10px 30px rgba(20, 35, 50, 0.25); }   /* a slightly deeper shadow reads better on the dark band */
