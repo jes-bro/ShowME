@@ -1,0 +1,2 @@
+/* v16: the big "ShowME" title a touch smaller (was up to 104 px, now up to 92 px). */
+.hero h1 { font-size: clamp(50px, 9vw, 92px); }
